@@ -43,14 +43,14 @@ describe("lieux hors hébergement", () => {
   it("n'est jamais compatible sans aucune information", () => {
     const e = evaluate(facts({}), electrique);
     expect(e.statut).toBe("a_confirmer");
-    expect(e.aConfirmer.map((c) => c.id)).toEqual(["entree", "largeur"]);
+    expect(e.aConfirmer.map((c) => c.id)).toEqual(["entree", "largeur", "interieur"]);
     expect(e.questions.length).toBeGreaterThan(0);
   });
 
   it("reste à confirmer quand seul l'avis global dit oui : la largeur de porte manque", () => {
     const e = evaluate(facts({}, { acces: "oui" }), electrique);
     expect(e.statut).toBe("a_confirmer");
-    expect(e.aConfirmer.map((c) => c.id)).toEqual(["largeur"]);
+    expect(e.aConfirmer.map((c) => c.id)).toEqual(["largeur", "interieur"]);
   });
 
   it("est incompatible quand l'avis global dit non", () => {
@@ -95,13 +95,27 @@ describe("lieux hors hébergement", () => {
     expect(e.aConfirmer[0].resultat).toBe("divergent");
   });
 
-  it("bloque sur des marches à l'intérieur, mais pas sur une circulation inconnue", () => {
+  it("bloque sur des marches à l'intérieur sans ascenseur", () => {
     const base = { entree_plain_pied: true, entree_largeur: 90 };
     expect(evaluate(facts({ ...base, accueil_plain_pied: false }), electrique).statut).toBe("incompatible");
     expect(evaluate(facts({ ...base, accueil_plain_pied: false, accueil_ascenseur: true }), electrique).statut).toBe("compatible");
-    const inconnu = evaluate(facts(base), electrique);
-    expect(inconnu.statut).toBe("compatible");
-    expect(inconnu.attention.map((c) => c.id)).toContain("interieur");
+  });
+
+  it("n'est jamais compatible quand la circulation intérieure est inconnue", () => {
+    const e = evaluate(facts({ entree_plain_pied: true, entree_largeur: 90 }), electrique);
+    expect(e.statut).toBe("a_confirmer");
+    expect(e.aConfirmer.map((c) => c.id)).toEqual(["interieur"]);
+    expect(e.questions).toHaveLength(1);
+  });
+
+  it("demande confirmation quand les sources divergent sur la circulation intérieure", () => {
+    // Comme dans factsFromPlace : la valeur d'un critère divergent n'est pas transmise.
+    const e = evaluate(
+      facts({ entree_plain_pied: true, entree_largeur: 90 }, { divergents: ["accueil_plain_pied"] }),
+      electrique,
+    );
+    expect(e.statut).toBe("a_confirmer");
+    expect(e.aConfirmer[0].resultat).toBe("divergent");
   });
 
   it("traite toilettes et stationnement comme des points d'attention", () => {
