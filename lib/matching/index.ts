@@ -128,15 +128,15 @@ function checkLargeur(
 
 function checkInterieur(facts: Facts): Check {
   const cles = ["accueil_plain_pied", "accueil_ascenseur"];
-  const c = (niveau: CheckLevel, resultat: CheckResult, detail: string) =>
-    make("interieur", "Circuler à l'intérieur", niveau, cles, resultat, detail);
-  if (cles.some((cle) => facts.divergent(cle))) return c("confort", "divergent", "Les sources se contredisent.");
+  const c = (resultat: CheckResult, detail: string) =>
+    make("interieur", "Circuler à l'intérieur", "bloquant", cles, resultat, detail);
   const plainPied = facts.value("accueil_plain_pied");
-  if (plainPied === true) return c("bloquant", "ok", "Circulation intérieure de plain-pied.");
-  if (facts.value("accueil_ascenseur") === true) return c("bloquant", "ok", "Ascenseur à l'intérieur.");
-  if (plainPied === false) return c("bloquant", "ko", "Marches à l'intérieur, sans ascenseur déclaré.");
-  // Inconnu : l'avis global couvre déjà l'accès, on le signale sans bloquer.
-  return c("confort", "inconnu", "Circulation intérieure non décrite.");
+  if (plainPied === true) return c("ok", "Circulation intérieure de plain-pied.");
+  if (facts.value("accueil_ascenseur") === true) return c("ok", "Ascenseur à l'intérieur.");
+  if (cles.some((cle) => facts.divergent(cle))) return c("divergent", "Les sources se contredisent.");
+  if (plainPied === false) return c("ko", "Marches à l'intérieur, sans ascenseur déclaré.");
+  // Inconnu : l'avis global sur l'accès ne dit rien des marches à l'intérieur.
+  return c("inconnu", "Circulation intérieure non décrite.");
 }
 
 function checkEquipement(facts: Facts): Check[] {
