@@ -1,5 +1,5 @@
 /**
- * Filtrage et tri des lieux, communs à la page Recherche et à la page Carte.
+ * Filtrage et tri des lieux, pour la page de recherche (liste et carte).
  * Fonctions pures : elles ne connaissent ni React ni la carte.
  */
 import type { PlaceFeature } from "./data";
@@ -65,6 +65,22 @@ export function resultsAround(
     if (d <= km) out.push({ feature, evaluation: evaluations?.get(feature.properties.id) ?? null, km: d });
   }
   return out;
+}
+
+/**
+ * Lieux à présenter. Avec une destination : ceux du rayon choisi. Sans destination :
+ * ceux de la zone affichée sur la carte, ou tous s'il n'y a pas de carte à l'écran.
+ * La distance se compte depuis la destination, sinon depuis le centre de la carte.
+ */
+export function visibleResults(
+  features: PlaceFeature[],
+  zone: (LatLng & { km: number }) | null,
+  bounds: Bounds | null,
+  evaluations: Map<string, Evaluation> | null,
+): Result[] {
+  if (zone) return resultsAround(features, zone, zone.km, evaluations);
+  if (bounds) return resultsAround(features.filter((f) => inBounds(f, bounds)), boundsCenter(bounds), Infinity, evaluations);
+  return features.map((feature) => ({ feature, evaluation: evaluations?.get(feature.properties.id) ?? null, km: 0 }));
 }
 
 /**
