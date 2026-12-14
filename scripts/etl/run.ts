@@ -26,6 +26,7 @@ import {
 } from "../../lib/cluster.ts";
 import { CRITERIA, CRITERIA_BY_KEY } from "../../lib/criteria.ts";
 import { encodeFacts } from "../../lib/facts.ts";
+import { loisirOf } from "../../lib/loisirs.ts";
 import { parseValue, resolveAccess, resolveCriterion } from "../../lib/merge.ts";
 import {
   SOURCE_BITS,
@@ -305,6 +306,7 @@ async function main() {
   const feature = (pl: Place) => {
     const wc = pl.criteres.wc_adaptes;
     const pk = pl.criteres.stationnement_pmr;
+    const loisir = loisirOf(pl.categorie, pl.activite);
     const props: PlaceFeatureProps = {
       id: pl.id,
       n: pl.nom,
@@ -316,6 +318,7 @@ async function main() {
       ...(wc && wc.preuve !== "divergent" && typeof wc.valeur === "boolean" ? { w: wc.valeur ? 1 : 0 } : {}),
       ...(pk && pk.preuve !== "divergent" && typeof pk.valeur === "boolean" ? { k: pk.valeur ? 1 : 0 } : {}),
       ...encodeFacts(pl),
+      ...(loisir ? { l: loisir } : {}),
     };
     return {
       type: "Feature",
