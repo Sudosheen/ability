@@ -14,6 +14,7 @@ import {
   resultsAround,
   sortResults,
   sourceCount,
+  visibleResults,
   type Result,
 } from "../lib/search";
 import type { AccessStatus, PlaceFeatureProps, ProofLevel } from "../lib/types";
@@ -38,6 +39,25 @@ describe("resultsAround", () => {
     expect(r[0].km).toBeGreaterThan(1);
     expect(r[0].km).toBeLessThan(1.2);
     expect(r[0].evaluation).toBeNull();
+  });
+});
+
+describe("visibleResults", () => {
+  const list = [feature("pres", 0.01), feature("loin", 0.5)];
+  const ids = (r: Result[]) => r.map((x) => x.feature.properties.id);
+
+  it("avec une destination, garde le rayon et ignore la zone affichée", () => {
+    expect(ids(visibleResults(list, { ...SETE, km: 5 }, [0, 0, 1, 1], null))).toEqual(["pres"]);
+  });
+
+  it("sans destination, garde la zone affichée, distance depuis son centre", () => {
+    const r = visibleResults(list, null, [3.6, 43.85, 3.8, 43.95], null);
+    expect(ids(r)).toEqual(["loin"]);
+    expect(r[0].km).toBeLessThan(1);
+  });
+
+  it("sans destination ni carte, liste tous les lieux", () => {
+    expect(ids(visibleResults(list, null, null, null))).toEqual(["pres", "loin"]);
   });
 });
 

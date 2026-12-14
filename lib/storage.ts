@@ -78,6 +78,14 @@ export const groupTripStore = createStore<Trip>("ability:sejour-groupe", sanitiz
 /** Retours que la personne a donnés à la communauté (dans la maquette, ils restent ici). */
 export const communityStore = createStore<CommunityData>("ability:communaute", sanitizeCommunity);
 
+/** Préférence d'affichage : la carte à côté de la liste, sur grand écran. */
+export const mapShownStore = createStore<boolean>("ability:carte-affichee", (raw) => (typeof raw === "boolean" ? raw : null));
+
+/** Affichée tant que la personne ne l'a pas masquée. */
+export function useMapShown(): boolean {
+  return mapShownStore.use() ?? true;
+}
+
 export const readProfile = profileStore.read;
 export const saveProfile = profileStore.save;
 export const clearProfile = profileStore.clear;
