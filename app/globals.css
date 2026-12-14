@@ -10,12 +10,24 @@
    Règle : le jaune est un fond, jamais une couleur de texte sur fond clair.
    --------------------------------------------------------------------------- */
 @theme {
-  --color-butter-50: #fffdf5;
-  --color-butter-100: #fff6d6;
-  --color-butter-200: #ffeeb0;
-  --color-butter-300: #ffe58a;
-  --color-sun-400: #ffcb3d;
-  --color-sun-500: #f2b705;
+  /* Palette de marque (document « Ability », décembre 2026).
+     Soleil, brique, lagon, sable, ivoire. Le lagon foncé peut porter du texte ;
+     le soleil, le lagon clair et le sable sont des fonds ou des décors.
+     La brique sert aux supports de présentation, jamais à un statut (trop proche d'« incompatible »). */
+  --color-brick-700: #8b4a46;
+  --color-lagoon-100: #e2f1f3;
+  --color-lagoon-400: #55b1be;
+  --color-lagoon-500: #00a6bd;
+  --color-lagoon-800: #1a5e77;
+  --color-lagoon-900: #134a5e;
+
+  /* « butter » : ivoire et sable de la marque. */
+  --color-butter-50: #f4f4e7;
+  --color-butter-100: #f1ecd6;
+  --color-butter-200: #ede4c6;
+  --color-butter-300: #eadeb8;
+  --color-sun-400: #f9b233;
+  --color-sun-500: #e89e14;
   --color-sun-600: #b88a00;
 
   --color-ink-900: #1d1b16;
@@ -67,8 +79,8 @@
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-2xl: calc(var(--radius) * 1.015);
+  --radius-3xl: calc(var(--radius) * 1.015);
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 

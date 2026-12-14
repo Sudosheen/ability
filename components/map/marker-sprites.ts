@@ -57,7 +57,7 @@ export function markerImageId(category: Category, look: MarkerLook) {
 /** SVG d'un marqueur, dessiné sur une grille de 44 x 44. */
 export function markerSvg(category: Category, status: MarkerLook, pixelRatio = 2): string {
   const ring = status === "confirmer" ? ACCESS_META.partiel.couleur : ACCESS_META[status].couleur;
-  const badgeFill = status === "divergent" ? "#ffcb3d" : ring;
+  const badgeFill = status === "divergent" ? "#f9b233" : ring;
   const glyph = status === "divergent" ? INK : "#ffffff";
   const dash = status === "inconnu" ? ' stroke-dasharray="4 3"' : "";
   const size = MARKER_SIZE * pixelRatio;

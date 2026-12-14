@@ -26,7 +26,7 @@ import { PlaceCommunityCard, VerdictPill, formatDay } from "./verdict";
 
 type Target = { id: string; nom: string; c: Category; co: string | null };
 
-const input = "min-h-11 w-full rounded-full border border-input bg-white px-4 font-bold";
+const input = "min-h-11 w-full rounded-md border border-input bg-white px-4 font-bold";
 const labelText = "text-sm font-bold text-ink-600";
 const today = () => new Date().toISOString().slice(0, 10);
 const newId = () => `r-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
@@ -80,7 +80,7 @@ function BlocQuestions({
             {(Object.keys(REPONSE_LABELS) as Reponse[]).map((r) => (
               <label
                 key={r}
-                className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-ink-400 bg-white px-4 font-bold has-[:checked]:border-ink-900 has-[:checked]:bg-ink-900 has-[:checked]:text-white"
+                className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-ink-400 bg-white px-4 font-bold has-[:checked]:border-lagoon-800 has-[:checked]:bg-lagoon-100 has-[:checked]:text-lagoon-800 has-[:checked]:ring-1 has-[:checked]:ring-lagoon-800"
               >
                 <input
                   type="radio"

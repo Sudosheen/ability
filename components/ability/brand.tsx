@@ -23,9 +23,10 @@ export const SLOGAN = "Le monde est à vous";
  */
 export function LogoLockup({ className }: { className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-1.5", className)}>
+    <span className={cn("inline-flex items-center", className)}>
       <Image src={soleil} alt="" className="h-11 w-auto" priority />
-      <Image src={nom} alt="" className="h-[1.1rem] w-auto" priority />
+      {/* Le nom commence juste à côté des pétales, sans entrer dans la fleur. */}
+      <Image src={nom} alt="" className="ml-px h-[1.1rem] w-auto" priority />
     </span>
   );
 }
