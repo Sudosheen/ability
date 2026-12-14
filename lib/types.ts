@@ -1,3 +1,4 @@
+import type { Loisir } from "./loisirs.ts";
 /** Modèle de données partagé entre l'ETL (scripts/etl) et l'interface. */
 
 export type SourceId = "acceslibre" | "osm" | "th" | "demo";
@@ -110,6 +111,8 @@ export type PlaceFeatureProps = {
   f?: Record<string, number | string>;
   /** clés courtes des critères sur lesquels les sources divergent */
   dv?: string[];
+  /** envie de loisir (lib/loisirs.ts), absent si le type ne le dit pas */
+  l?: Loisir;
 };
 
 export const SOURCE_BITS: Record<SourceId, number> = {

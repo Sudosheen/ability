@@ -1,14 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { Check, Sparkles } from "lucide-react";
+import { Check, ChevronDown, ChevronUp, Sparkles } from "lucide-react";
+import { FilterChip } from "@/components/ability/filter-chip";
 import { PlaceCard } from "@/components/ability/place-card";
 import { Button } from "@/components/ui/button";
 import { acceptsChequesVacances, activityAllowance, activityCost } from "@/lib/budget";
 import { FEATURES } from "@/lib/features";
 import { findCommune, getOffer, type Commune } from "@/lib/data";
 import { DEFAULT_OPTIONS, generateItinerary } from "@/lib/itinerary";
+import { LOISIRS, LOISIR_LABELS } from "@/lib/loisirs";
 import { compareEvaluations } from "@/lib/matching";
 import { haversineKm } from "@/lib/routing";
 import { JOURS_MAX, JOURS_MIN, daysBetween, setDayCount, type Trip } from "@/lib/trip";
@@ -105,6 +107,10 @@ export function LodgingPicker({
 }) {
   const cheques = trip.budget?.chequesVacances === true;
   const [showAll, setShowAll] = useState(false);
+  // Tant qu'on n'a rien demandé, la liste est repliée dès qu'un hébergement est choisi.
+  const [open, setOpen] = useState<boolean | null>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const expanded = open ?? !trip.hebergement;
   const commune = trip.commune ? findCommune(communes, trip.commune) : null;
 
   if (!commune) {
@@ -131,42 +137,66 @@ export function LodgingPicker({
         {cheques ? " Seulement ceux qui acceptent les Chèques-Vacances." : ""}
       </p>
       {trip.hebergement && (
-        <p className="flex items-center gap-2 rounded-2xl bg-ok-100 p-3 font-bold text-ok-700">
-          <Check aria-hidden="true" className="size-5 shrink-0" />
-          Hébergement choisi : {trip.hebergement.nom}
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-ok-100 p-3">
+          <p className="flex items-center gap-2 font-bold text-ok-700">
+            <Check aria-hidden="true" className="size-5 shrink-0" />
+            Hébergement choisi : {trip.hebergement.nom}
+          </p>
+          <Button asChild size="sm" variant="outline">
+            <Link href={`/lieu/?id=${trip.hebergement.id}${lieuSuffix}`}>Voir sa fiche</Link>
+          </Button>
+        </div>
       )}
-      <ul className="flex flex-col gap-2">
-        {shown.map(({ feature, evaluation }) => {
-          const chosen = trip.hebergement?.id === feature.properties.id;
-          return (
-            <li key={feature.properties.id} className="flex flex-col gap-2 rounded-2xl border border-ink-200 bg-white p-2">
-              <PlaceCard place={feature.properties} evaluation={evaluation} className="border-0 p-1" />
-              <OfferLine id={feature.properties.id} c="hebergement" className="px-2" />
-              <div className="flex flex-wrap gap-2 px-1 pb-1">
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={chosen ? "selected" : "default"}
-                  aria-pressed={chosen}
-                  onClick={() => onChange({ ...trip, hebergement: chosen ? null : featureToStop(feature, "matin") })}
-                >
-                  {chosen && <Check aria-hidden="true" />}
-                  {chosen ? "Choisi" : "Choisir cet hébergement"}
-                </Button>
-                <Button asChild size="sm" variant="outline">
-                  <Link href={`/lieu/?id=${feature.properties.id}${lieuSuffix}`}>Voir la fiche</Link>
-                </Button>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-      {hidden > 0 && (
-        <Button type="button" variant="link" className="self-start" onClick={() => setShowAll((v) => !v)}>
-          {showAll ? "Masquer les hébergements incompatibles" : `Afficher aussi les ${hidden} hébergements incompatibles`}
-        </Button>
-      )}
+      <Button
+        ref={toggle}
+        type="button"
+        variant="outline"
+        className="self-start"
+        aria-expanded={expanded}
+        aria-controls="liste-hebergements"
+        onClick={() => setOpen(!expanded)}
+      >
+        {expanded ? <ChevronUp aria-hidden="true" /> : <ChevronDown aria-hidden="true" />}
+        {expanded ? "Replier la liste" : trip.hebergement ? "Changer d'hébergement" : "Afficher les hébergements"}
+      </Button>
+      <div id="liste-hebergements" hidden={!expanded} className={expanded ? "flex flex-col gap-3" : undefined}>
+        <ul className="flex flex-col gap-2">
+          {shown.map(({ feature, evaluation }) => {
+            const chosen = trip.hebergement?.id === feature.properties.id;
+            return (
+              <li key={feature.properties.id} className="flex flex-col gap-2 rounded-2xl border border-ink-200 bg-white p-2">
+                <PlaceCard place={feature.properties} evaluation={evaluation} className="border-0 p-1" />
+                <OfferLine id={feature.properties.id} c="hebergement" className="px-2" />
+                <div className="flex flex-wrap gap-2 px-1 pb-1">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={chosen ? "selected" : "default"}
+                    aria-pressed={chosen}
+                    onClick={() => {
+                      onChange({ ...trip, hebergement: chosen ? null : featureToStop(feature, "matin") });
+                      setOpen(chosen);
+                      // La liste se replie : on ramène la vue et le clavier sur son bouton.
+                      if (!chosen) requestAnimationFrame(() => toggle.current?.focus());
+                    }}
+                  >
+                    {chosen && <Check aria-hidden="true" />}
+                    {chosen ? "Choisi" : "Choisir cet hébergement"}
+                  </Button>
+                  <Button asChild size="sm" variant="outline">
+                    <Link href={`/lieu/?id=${feature.properties.id}${lieuSuffix}`}>Voir la fiche</Link>
+                  </Button>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        {hidden > 0 && (
+          <Button type="button" variant="link" className="self-start" onClick={() => setShowAll((v) => !v)}>
+            {showAll ? "Masquer les hébergements incompatibles" : `Afficher aussi les ${hidden} hébergements incompatibles`}
+          </Button>
+        )}
+      </div>
     </div>
   );
 }
@@ -210,6 +240,7 @@ export function ProgramEditor({
       jours: trip.programme.length,
       activitesParJour: rythme,
       rayonActiviteKm: rayon,
+      loisirs: trip.loisirs,
       ...(allowance !== null && {
         budgetActivites: allowance,
         coutActivite: (c) => activityCost(getOffer(c.id, c.c), settings),
@@ -223,7 +254,7 @@ export function ProgramEditor({
     onChange({ ...trip, programme });
     setMessage(
       `Programme proposé sur ${programme.length} jour${programme.length > 1 ? "s" : ""}.` +
-        (manques ? ` ${manques} créneau${manques > 1 ? "x restent" : " reste"} libre${manques > 1 ? "s" : ""}, faute de lieu compatible ou à confirmer${allowance !== null ? " dans vos critères de budget" : settings.chequesVacances ? " qui accepte les Chèques-Vacances" : ""}.` : "") +
+        (manques ? ` ${manques} créneau${manques > 1 ? "x restent" : " reste"} libre${manques > 1 ? "s" : ""}, faute de lieu compatible ou à confirmer${trip.loisirs?.length ? " pour vos envies" : ""}${allowance !== null ? " dans vos critères de budget" : settings.chequesVacances ? " qui accepte les Chèques-Vacances" : ""}.` : "") +
         (allowance !== null ? ` Il restait environ ${Math.round(allowance).toLocaleString("fr-FR")} € pour les activités, une fois l'hébergement et les repas estimés.` : "") +
         " Vérifiez les lieux « à confirmer » avant de réserver.",
     );
@@ -240,6 +271,26 @@ export function ProgramEditor({
             ? "Le budget et le filtre Chèques-Vacances s'appliquent s'ils sont réglés."
             : "Le filtre Chèques-Vacances s'applique s'il est coché."}
         </p>
+        <fieldset className="flex flex-col gap-2">
+          <legend className={`${labelText} mb-2`}>Mes envies de loisirs</legend>
+          <div className="flex flex-wrap gap-2">
+            {LOISIRS.map((l) => {
+              const chosen = trip.loisirs?.includes(l) ?? false;
+              return (
+                <FilterChip
+                  key={l}
+                  pressed={chosen}
+                  onPressedChange={(on) =>
+                    onChange({ ...trip, loisirs: LOISIRS.filter((x) => (x === l ? on : (trip.loisirs?.includes(x) ?? false))) })
+                  }
+                >
+                  {LOISIR_LABELS[l]}
+                </FilterChip>
+              );
+            })}
+          </div>
+          <p className="text-sm text-ink-600">Aucune cochée : toutes les activités et les plages.</p>
+        </fieldset>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="flex flex-col gap-1">
             <span className={labelText}>Rythme</span>
