@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { NotYetButton } from "@/components/ability/not-yet";
 import { SiteFooter } from "@/components/ability/site-chrome";
+import { FEATURES } from "@/lib/features";
 import { getMeta } from "@/lib/server-data";
 
 export const metadata: Metadata = {
@@ -43,6 +45,8 @@ const OFFERS: Offer[] = [
 ];
 
 export default function TarifsPage() {
+  if (!FEATURES.offres) notFound();
+
   return (
     <>
       <main id="contenu" className="mx-auto w-full max-w-6xl px-4 py-10">

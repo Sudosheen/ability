@@ -3,6 +3,7 @@ import { FlaskConical } from "lucide-react";
 import { LogoFull, LogoLockup } from "@/components/ability/brand";
 import { MainNav } from "@/components/ability/main-nav";
 import { BASE_PATH } from "@/lib/data";
+import { FEATURES } from "@/lib/features";
 import type { Meta } from "@/lib/server-data";
 
 /** Bandeau permanent : la maquette ne doit jamais passer pour un service en production. */
@@ -65,10 +66,14 @@ export function SiteFooter({ meta }: { meta: Meta }) {
           <Link href="/#sources" className="font-bold text-ink-900 underline underline-offset-4">
             Sources et licences
           </Link>
-          {" · "}
-          <Link href="/tarifs/" className="font-bold text-ink-900 underline underline-offset-4">
-            Offres
-          </Link>
+          {FEATURES.offres && (
+            <>
+              {" · "}
+              <Link href="/tarifs/" className="font-bold text-ink-900 underline underline-offset-4">
+                Offres
+              </Link>
+            </>
+          )}
           {" · "}
           <Link href="/demo/" className="font-bold text-ink-900 underline underline-offset-4">
             Démonstration

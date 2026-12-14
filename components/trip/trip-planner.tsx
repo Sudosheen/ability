@@ -1,7 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, FileText, MessagesSquare, Trash2 } from "lucide-react";
+import { ArrowRight, FileText, MessagesSquare, RotateCcw, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Commune } from "@/lib/data";
 import { describeProfile } from "@/lib/profile";
@@ -29,9 +30,11 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
 export function TripPlanner({ communes }: { communes: Commune[] }) {
   const profile = useProfile();
   const stored = useTrip();
+  // Change à chaque remise à zéro, pour que les étapes repartent aussi de leur état initial.
+  const [essai, setEssai] = useState(0);
   const trip = stored ?? emptyTrip();
   const save = (t: Trip) => tripStore.save(t);
-  const { evaluated, error } = useEvaluatedPlaces(profile, { chambres: 1 });
+  const { evaluated, error } = useEvaluatedPlaces(profile, { chambres: 1 }, trip.loisirs?.includes("sport"));
   const levePersonne = profile?.transfert === "leve_personne" && profile.levePersonne === "sur_place";
 
   if (!profile) {
@@ -43,7 +46,7 @@ export function TripPlanner({ communes }: { communes: Commune[] }) {
           Deux minutes suffisent, et rien ne quitte ce navigateur.
         </p>
         <Button asChild className="self-start">
-          <Link href="/profil/">
+          <Link href="/profil/?retour=sejour">
             Décrire mes besoins
             <ArrowRight aria-hidden="true" />
           </Link>
@@ -53,13 +56,29 @@ export function TripPlanner({ communes }: { communes: Commune[] }) {
   }
 
   return (
-    <div className="flex flex-col gap-8">
-      <p className="rounded-2xl bg-butter-100 p-4 text-ink-700">
-        Pour : <strong className="text-ink-900">{describeProfile(profile)}</strong>.{" "}
-        <Link href="/profil/" className="font-bold text-ink-900 underline underline-offset-4">
-          Modifier le profil
-        </Link>
-      </p>
+    <div key={essai} className="flex flex-col gap-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-butter-100 p-4">
+        <p className="text-ink-700">
+          Pour : <strong className="text-ink-900">{describeProfile(profile)}</strong>.{" "}
+          <Link href="/profil/?retour=sejour" className="font-bold text-ink-900 underline underline-offset-4">
+            Modifier le profil
+          </Link>
+        </p>
+        {/* Pour les essais : repart d'un séjour vide, le profil est gardé. */}
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          onClick={() => {
+            if (!window.confirm("Effacer ce séjour et repartir de zéro ? Votre profil est gardé.")) return;
+            tripStore.clear();
+            setEssai((n) => n + 1);
+          }}
+        >
+          <RotateCcw aria-hidden="true" />
+          Recommencer à zéro
+        </Button>
+      </div>
       {error && (
         <p role="alert" className="rounded-2xl bg-ko-100 p-3 font-bold text-ko-700">
           Les lieux n&apos;ont pas pu être chargés. Rechargez la page.

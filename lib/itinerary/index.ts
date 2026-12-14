@@ -7,6 +7,7 @@
  * compatibles, puis ceux qui ont le moins d'informations à confirmer, puis
  * les plus proches. Aucun lieu n'est proposé deux fois.
  */
+import type { Loisir } from "../loisirs.ts";
 import type { Compatibility } from "../matching/index.ts";
 import { haversineKm, type LatLng } from "../routing.ts";
 import type { Creneau } from "../trip.ts";
@@ -20,6 +21,8 @@ export type Candidate = LatLng & {
   statut: Compatibility;
   /** Nombre d'exigences bloquantes à confirmer. */
   aConfirmer: number;
+  /** Envie à laquelle répond le lieu, si son type est connu. */
+  loisir?: Loisir | null;
 };
 
 export type ItineraryOptions = {
@@ -37,6 +40,8 @@ export type ItineraryOptions = {
   budgetActivites?: number;
   /** Prix d'une activité pour tout le groupe. Requis avec `budgetActivites`. */
   coutActivite?: (c: Candidate) => number;
+  /** Envies cochées. Vide ou absent : toutes les activités et plages. */
+  loisirs?: Loisir[];
 };
 
 export const DEFAULT_OPTIONS: Omit<ItineraryOptions, "jours"> = {
@@ -78,7 +83,9 @@ function best(
 }
 
 export function generateItinerary(base: LatLng, candidates: Candidate[], options: ItineraryOptions): PlannedStop[][] {
-  const activites = candidates.filter((c) => ACTIVITES.includes(c.c));
+  const envies = options.loisirs ?? [];
+  // Avec des envies, seul leur type compte : un lieu de sport rangé dans les services en fait partie.
+  const activites = candidates.filter((c) => (envies.length ? Boolean(c.loisir && envies.includes(c.loisir)) : ACTIVITES.includes(c.c)));
   const restaurants = candidates.filter((c) => c.c === "restauration");
   const used = new Set<string>();
   const days: PlannedStop[][] = [];
