@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FlaskConical } from "lucide-react";
 import { LogoFull, LogoLockup } from "@/components/ability/brand";
+import { MainNav } from "@/components/ability/main-nav";
 import { BASE_PATH } from "@/lib/data";
 import type { Meta } from "@/lib/server-data";
 
@@ -9,19 +10,16 @@ export function DemoBanner() {
   return (
     <p
       role="note"
-      className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 bg-ink-900 px-4 py-2 text-center text-sm text-white print:hidden"
+      className="flex min-h-9 items-center justify-center gap-x-2 border-b border-ink-400 bg-butter-100 px-3 py-1 text-center text-sm leading-tight text-ink-900 print:hidden"
     >
-      <span className="inline-flex items-center gap-1 rounded-full bg-sun-400 px-2 py-0.5 font-bold text-ink-900">
+      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-sun-400 px-2 py-0.5 font-bold text-ink-900">
         <FlaskConical aria-hidden="true" className="size-4" />
         Maquette
       </span>
-      <span>Données ouvertes non vérifiées sur place, et quelques lieux fictifs signalés : ne pas s&apos;en servir pour réserver.</span>
+      <span>Non vérifié : ne pas réserver.</span>
     </p>
   );
 }
-
-const navLink =
-  "inline-flex min-h-11 items-center rounded-full px-3 text-sm font-bold whitespace-nowrap text-ink-900 hover:bg-butter-100 sm:px-4 sm:text-base";
 
 export function SiteHeader() {
   return (
@@ -30,40 +28,7 @@ export function SiteHeader() {
         <Link href="/" aria-label="Ability, accueil" className="rounded-lg">
           <LogoLockup />
         </Link>
-        <nav aria-label="Navigation principale">
-          <ul className="-mx-3 flex flex-wrap items-center sm:mx-0 sm:gap-1">
-            <li>
-              <Link href="/recherche/" className={navLink}>
-                Rechercher
-              </Link>
-            </li>
-            <li>
-              <Link href="/carte/" className={navLink}>
-                Carte
-              </Link>
-            </li>
-            <li>
-              <Link href="/sejour/" className={navLink}>
-                Mon séjour
-              </Link>
-            </li>
-            <li>
-              <Link href="/communaute/" className={navLink}>
-                Communauté
-              </Link>
-            </li>
-            <li>
-              <Link href="/pro/" className={navLink}>
-                Structures
-              </Link>
-            </li>
-            <li>
-              <Link href="/profil/" className={navLink}>
-                Mon profil
-              </Link>
-            </li>
-          </ul>
-        </nav>
+        <MainNav />
       </div>
     </header>
   );

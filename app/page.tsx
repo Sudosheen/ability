@@ -22,7 +22,7 @@ export default function HomePage() {
         {/* Héro */}
         <section className="relative overflow-hidden bg-butter-100">
           {/* Le soleil du logo en décor, à droite du titre sur grand écran. */}
-          <SunMark className="pointer-events-none absolute top-8 right-[6%] h-[30rem] w-auto opacity-90 max-lg:hidden" />
+          <SunMark className="pointer-events-none absolute top-8 -right-[4%] h-[30rem] w-auto opacity-35 max-lg:hidden" />
           <div className="relative mx-auto flex max-w-7xl flex-col gap-8 px-4 pt-14 pb-16 lg:pt-20 lg:pb-24">
             <div className="flex max-w-3xl flex-col gap-4">
               <h1 className="text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">

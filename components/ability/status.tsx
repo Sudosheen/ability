@@ -20,6 +20,9 @@ import type { AccessStatus, DateKind, ProofLevel } from "@/lib/types";
 const pill =
   "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-sm leading-tight font-bold";
 
+/** Verdict (accès, compatibilité) : une étiquette, pas un bouton. */
+const tag = "rounded-[0.35rem] border-transparent";
+
 const ACCESS_ICONS: Record<AccessStatus, LucideIcon> = {
   oui: Check,
   partiel: TriangleAlert,
@@ -41,7 +44,7 @@ export function AccessPill({
   const meta = ACCESS_META[status];
   const Icon = ACCESS_ICONS[status];
   return (
-    <span className={cn(pill, meta.classes, className)}>
+    <span className={cn(pill, meta.classes, tag, className)}>
       <Icon aria-hidden="true" className="size-4 shrink-0" strokeWidth={3} />
       {short ? meta.court : meta.label}
     </span>
@@ -136,7 +139,7 @@ export function CompatibilityPill({
 }) {
   const { label, classes, Icon } = COMPAT[status];
   return (
-    <span className={cn(pill, classes, className)}>
+    <span className={cn(pill, classes, tag, className)}>
       <Icon aria-hidden="true" className="size-4 shrink-0" strokeWidth={3} />
       {short ? COMPAT_LABELS[status] : label}
     </span>

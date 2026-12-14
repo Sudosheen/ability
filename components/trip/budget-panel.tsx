@@ -20,7 +20,7 @@ import { FEATURES } from "@/lib/features";
 import type { Trip } from "@/lib/trip";
 import type { Category } from "@/lib/types";
 
-const input = "min-h-11 w-full rounded-full border border-input bg-white px-4 font-bold";
+const input = "min-h-11 w-full rounded-md border border-input bg-white px-4 font-bold";
 const labelText = "text-sm font-bold text-ink-600";
 const euros = (n: number) => `${Math.round(n).toLocaleString("fr-FR")} €`;
 

@@ -46,7 +46,7 @@ export function RouteMap({ trip, className }: { trip: Trip; className?: string }
     const lns: LineFeature[] = [];
     const all: [number, number][] = [];
     if (base) {
-      pts.push({ type: "Feature", geometry: { type: "Point", coordinates: [base.lng, base.lat] }, properties: { label: "H", color: "#ffcb3d", text: "#1d1b16" } });
+      pts.push({ type: "Feature", geometry: { type: "Point", coordinates: [base.lng, base.lat] }, properties: { label: "H", color: "#f9b233", text: "#1d1b16" } });
       all.push([base.lng, base.lat]);
     }
     trip.programme.forEach((day, d) => {

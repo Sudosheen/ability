@@ -17,10 +17,15 @@ import { FilterChipDemo } from "./demos";
 export const metadata: Metadata = { title: "Système de design" };
 
 const COLORS: { name: string; hex: string; usage: string; dark?: boolean }[] = [
-  { name: "butter-50", hex: "#FFFDF5", usage: "Fond de page" },
-  { name: "butter-100", hex: "#FFF6D6", usage: "Surfaces mises en avant" },
-  { name: "butter-300", hex: "#FFE58A", usage: "Survol, sélection, puces actives" },
-  { name: "sun-400", hex: "#FFCB3D", usage: "Bouton principal, texte encre (≈ 11:1)" },
+  { name: "butter-50", hex: "#F4F4E7", usage: "Ivoire : fond de page" },
+  { name: "butter-100", hex: "#F1ECD6", usage: "Sable clair : surfaces mises en avant" },
+  { name: "butter-300", hex: "#EADEB8", usage: "Sable : survol, aplats" },
+  { name: "sun-400", hex: "#F9B233", usage: "Soleil : bouton principal, texte encre (≈ 9:1)" },
+  { name: "lagoon-800", hex: "#1A5E77", usage: "Sélection, indicateur de menu, boutons secondaires (≈ 7:1 sur blanc)", dark: true },
+  { name: "lagoon-100", hex: "#E2F1F3", usage: "Fond d'un choix en cours" },
+  { name: "lagoon-400", hex: "#55B1BE", usage: "Décor et présentations, pas de texte blanc ni de texte sur blanc" },
+  { name: "lagoon-500", hex: "#00A6BD", usage: "Fin du dégradé lagon (depuis lagoon-800), décor seulement" },
+  { name: "brick-700", hex: "#8B4A46", usage: "Présentations et illustrations, jamais un statut", dark: true },
   { name: "sun-600", hex: "#B88A00", usage: "Icônes et bordures décoratives" },
   { name: "ink-900", hex: "#1D1B16", usage: "Texte, anneau de focus", dark: true },
   { name: "ink-600", hex: "#5C574A", usage: "Texte secondaire (≈ 7:1)", dark: true },
@@ -139,7 +144,8 @@ export default function DesignPage() {
               <Search aria-hidden="true" />
               Action principale
             </Button>
-            <Button variant="dark">Sombre</Button>
+            <Button variant="dark">Secondaire foncé</Button>
+            <Button variant="selected" aria-pressed>Choix en cours</Button>
             <Button variant="outline">Contour</Button>
             <Button variant="secondary">Secondaire</Button>
             <Button variant="ghost">Discret</Button>

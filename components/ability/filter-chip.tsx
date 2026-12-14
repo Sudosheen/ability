@@ -25,9 +25,9 @@ export function FilterChip({
       aria-pressed={pressed}
       onClick={() => onPressedChange(!pressed)}
       className={cn(
-        "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-3.5 text-sm font-bold transition-colors",
+        "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border px-3.5 text-sm font-bold transition-colors",
         pressed
-          ? "border-ink-900 bg-butter-300 text-ink-900"
+          ? "border-lagoon-800 bg-lagoon-100 text-lagoon-800 ring-1 ring-lagoon-800"
           : "border-ink-400 bg-white text-ink-700 hover:bg-butter-100",
         className,
       )}
@@ -35,7 +35,7 @@ export function FilterChip({
       {pressed ? <Check aria-hidden="true" className="size-4" strokeWidth={3} /> : icon}
       <span>{children}</span>
       {count !== undefined && (
-        <span className="font-normal text-ink-600">{count.toLocaleString("fr-FR")}</span>
+        <span className={cn("font-normal", !pressed && "text-ink-600")}>{count.toLocaleString("fr-FR")}</span>
       )}
     </button>
   );
