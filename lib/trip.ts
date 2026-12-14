@@ -3,6 +3,7 @@
  * par jour. Les étapes gardent de quoi s'afficher sans recharger les fiches.
  */
 import { sanitizeBudget, type BudgetSettings } from "./budget.ts";
+import { sanitizeLoisirs, type Loisir } from "./loisirs.ts";
 import type { Category } from "./types.ts";
 
 export type Creneau = "matin" | "midi" | "apres-midi";
@@ -33,6 +34,8 @@ export type Trip = {
   programme: TripStop[][];
   /** Budget et moyens de paiement (absent des séjours enregistrés avant). */
   budget?: BudgetSettings | null;
+  /** Envies de loisirs ; vide ou absent : toutes les activités. */
+  loisirs?: Loisir[];
 };
 
 export const JOURS_MIN = 1;
@@ -128,6 +131,7 @@ export function sanitizeTrip(raw: unknown): Trip | null {
     hebergement: sanitizeStop(r.hebergement),
     programme: programme.length ? programme : emptyTrip().programme,
     budget: sanitizeBudget(r.budget),
+    loisirs: sanitizeLoisirs(r.loisirs),
   };
 }
 

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Lock, Search, Trash2 } from "lucide-react";
+import { Check, Lock, RotateCcw, Search, Trash2 } from "lucide-react";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import {
@@ -107,8 +107,19 @@ export function NeedsWizard() {
   const profile = draft ?? saved ?? PRESETS.electrique;
   const hasSaved = saved !== null;
 
-  const set = <K extends keyof NeedsProfile>(key: K, value: NeedsProfile[K]) =>
+  const [efface, setEfface] = useState(false);
+
+  const set = <K extends keyof NeedsProfile>(key: K, value: NeedsProfile[K]) => {
+    setEfface(false);
     setDraft({ ...profile, nom: "Mon profil", [key]: value });
+  };
+
+  const reset = () => {
+    clearProfile();
+    setDraft(null);
+    setMessage("");
+    setEfface(true);
+  };
 
   const besoinPorte = profile.largeurFauteuil + MARGE_PORTE_CM;
 
@@ -117,10 +128,30 @@ export function NeedsWizard() {
       className="flex flex-col gap-8"
       onSubmit={(e) => {
         e.preventDefault();
-        if (saveProfile(profile)) router.push("/recherche/");
+        // Qui vient de « Mon séjour » y retourne ; sinon on montre les lieux.
+        const retour = new URLSearchParams(window.location.search).get("retour");
+        if (saveProfile(profile)) router.push(retour === "sejour" ? "/sejour/" : "/recherche/");
         else setMessage("Ce navigateur refuse l'enregistrement. Vérifiez que la navigation privée est désactivée.");
       }}
     >
+      <div className="flex flex-wrap items-center justify-end gap-3">
+        <p role="status" className="mr-auto font-bold text-ink-900 empty:hidden">
+          {efface ? "Profil effacé de ce navigateur." : ""}
+        </p>
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          onClick={() => {
+            if (hasSaved && !window.confirm("Effacer votre profil et repartir de zéro ?")) return;
+            reset();
+          }}
+        >
+          <RotateCcw aria-hidden="true" />
+          Recommencer à zéro
+        </Button>
+      </div>
+
       <section aria-labelledby="titre-exemples" className="flex flex-col gap-3 rounded-3xl bg-butter-100 p-5">
         <h2 id="titre-exemples" className="text-xl">
           Partir d&apos;un exemple
@@ -133,7 +164,10 @@ export function NeedsWizard() {
               type="button"
               variant={profile.nom === PRESETS[id].nom ? "selected" : "outline"}
               aria-pressed={profile.nom === PRESETS[id].nom}
-              onClick={() => setDraft(PRESETS[id])}
+              onClick={() => {
+                setEfface(false);
+                setDraft(PRESETS[id]);
+              }}
             >
               {profile.nom === PRESETS[id].nom && <Check aria-hidden="true" />}
               {PRESETS[id].nom}
@@ -261,11 +295,7 @@ export function NeedsWizard() {
             type="button"
             variant="outline"
             size="lg"
-            onClick={() => {
-              clearProfile();
-              setDraft(null);
-              setMessage("Profil effacé de ce navigateur.");
-            }}
+            onClick={reset}
           >
             <Trash2 aria-hidden="true" />
             Effacer mon profil

@@ -133,7 +133,7 @@ export function GroupWizard({ communes }: { communes: Commune[] }) {
   const first = useRef(true);
   const profile = aggregateProfile(group);
   const rooms = roomsNeeded(group);
-  const { evaluated, error } = useEvaluatedPlaces(profile, { chambres: rooms });
+  const { evaluated, error } = useEvaluatedPlaces(profile, { chambres: rooms }, trip.loisirs?.includes("sport"));
   const saveGroup = (g: Group) => groupStore.save(g);
   const saveTrip = (t: Trip) => groupTripStore.save(t);
   const fixed = { voyageurs: group.residents.length, accompagnants: group.accompagnants };
