@@ -144,7 +144,7 @@ export function ExplorePage({ communes, categoryCounts }: { communes: Commune[];
   const panelButton = (id: Exclude<Panel, null>, label: string, Icon: typeof Layers, extra?: string) => (
     <Button
       type="button"
-      variant={panel === id ? "dark" : "outline"}
+      variant={panel === id ? "selected" : "outline"}
       size="sm"
       aria-expanded={panel === id}
       aria-controls={`panneau-${id}`}
@@ -180,7 +180,7 @@ export function ExplorePage({ communes, categoryCounts }: { communes: Commune[];
               search(where);
             }}
           >
-            <label className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-input px-3 focus-within:outline-3 focus-within:outline-ink-900">
+            <label className="flex min-w-0 flex-1 items-center gap-2 rounded-md border border-input px-3 focus-within:outline-3 focus-within:outline-ink-900">
               <MapPin aria-hidden="true" className="size-4 shrink-0 text-ink-600" />
               <span className="sr-only">Commune</span>
               <input

@@ -13,12 +13,11 @@ const atkinson = localFont({
   display: "swap",
   // Next.js n'a pas de métriques de repli pour cette police.
   adjustFontFallback: false,
-  // Les métriques d'origine (98 % / 32 %) placent les lettres trop haut : dans une pastille,
-  // un bouton ou un lien centré, le texte paraissait 1 à 2 px au-dessus de l'icône.
-  // 110 % / 20 % centre le texte en casse mixte, sans changer la hauteur totale (130 %).
+  // Métriques d'origine de la police (98 % / 32 %), fixées pour tous les systèmes : le texte
+  // reste aligné avec les icônes dans les pastilles et les boutons.
   declarations: [
-    { prop: "ascent-override", value: "110%" },
-    { prop: "descent-override", value: "20%" },
+    { prop: "ascent-override", value: "98%" },
+    { prop: "descent-override", value: "32%" },
     { prop: "line-gap-override", value: "0%" },
   ],
 });
@@ -33,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffcb3d",
+  themeColor: "#f9b233",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

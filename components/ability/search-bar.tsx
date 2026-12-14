@@ -6,9 +6,8 @@ import { BASE_PATH } from "@/lib/data";
 const field =
   "w-full bg-transparent text-base font-bold text-ink-900 placeholder:font-normal placeholder:text-ink-600 focus:outline-none";
 const segment =
-  "flex min-h-16 min-w-0 flex-col justify-center gap-0.5 rounded-2xl bg-butter-50 px-5 py-2 focus-within:bg-butter-100 xl:rounded-full xl:bg-transparent";
+  "flex min-h-16 min-w-0 flex-col justify-center gap-0.5 rounded-md border border-ink-400 bg-white px-5 py-2 focus-within:bg-butter-100";
 const caption = "flex items-center gap-1.5 text-sm font-bold whitespace-nowrap text-ink-600";
-const divider = "hidden w-px self-stretch bg-ink-200 xl:my-3 xl:block";
 
 /**
  * Barre de recherche principale : Où ? | Quand ? | Qui voyage ? | Rechercher.
@@ -32,7 +31,7 @@ export function SearchBar({
       role="search"
       aria-label="Rechercher une destination accessible"
       className={cn(
-        "grid gap-1.5 rounded-3xl border-2 border-ink-900 bg-white p-2 shadow-[0_6px_0_0_var(--color-ink-900)] md:grid-cols-2 xl:flex xl:items-stretch xl:gap-1 xl:rounded-full",
+        "grid gap-2 rounded-3xl border border-ink-400 bg-white p-2.5 shadow-lg md:grid-cols-2 xl:flex xl:items-stretch",
         className,
       )}
     >
@@ -55,8 +54,6 @@ export function SearchBar({
           ))}
         </datalist>
       </label>
-
-      <div aria-hidden="true" className={divider} />
       <fieldset className={cn(segment, "xl:flex-[1.5]")}>
         <legend className="sr-only">Quand ?</legend>
         <span aria-hidden="true" className={caption}>
@@ -71,8 +68,6 @@ export function SearchBar({
           <input type="date" name="au" aria-label="Date de départ" className={cn(field, "min-w-0")} />
         </div>
       </fieldset>
-
-      <div aria-hidden="true" className={divider} />
       <label className={cn(segment, "xl:flex-1")}>
         <span className={caption}>
           <Users aria-hidden="true" className="size-4" />

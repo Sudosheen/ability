@@ -16,7 +16,7 @@ import { groupStore, groupTripStore, useGroup, useGroupTrip } from "@/lib/storag
 import { emptyTrip, type Trip } from "@/lib/trip";
 
 const STEPS = ["Profil du groupe", FEATURES.budget ? "Destination, dates et budget" : "Destination et dates", "Hébergement", "Itinéraire", "Dossier"];
-const input = "min-h-11 rounded-full border border-input bg-white px-4 font-bold";
+const input = "min-h-11 rounded-md border border-input bg-white px-4 font-bold";
 const GROUP_SUFFIX = "&groupe=1";
 
 function presetOf(nom: string): PresetId | "" {
@@ -161,8 +161,8 @@ export function GroupWizard({ communes }: { communes: Commune[] }) {
                 aria-current={i === step ? "step" : undefined}
                 onClick={() => setStep(i)}
                 className={cn(
-                  "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-bold",
-                  i === step ? "border-ink-900 bg-ink-900 text-white" : "border-ink-400 bg-white text-ink-900 hover:bg-butter-100",
+                  "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border px-4 text-sm font-bold",
+                  i === step ? "border-lagoon-800 bg-lagoon-100 text-lagoon-800 ring-1 ring-lagoon-800" : "border-ink-400 bg-white text-ink-900 hover:bg-butter-100",
                 )}
               >
                 <span aria-hidden="true">{i + 1}</span>

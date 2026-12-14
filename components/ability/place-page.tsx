@@ -73,28 +73,33 @@ export function PlacePage() {
       ) : (
         <>
           <h1 className="sr-only">{place.nom}</h1>
-          {profile ? (
-            <EvaluationSummary
-              evaluation={evaluate(factsFromPlace(place), profile, { chambres: rooms })}
-              profile={profile}
-              placeName={place.nom}
-              headingId="pour-votre-profil"
-            />
-          ) : (
-            <section aria-label="Mon profil" className="flex flex-col gap-2 rounded-2xl bg-butter-100 p-4">
-              <p className="font-extrabold">Ce lieu vous convient-il, à vous ?</p>
-              <p className="text-ink-700">
-                Décrivez vos besoins pour voir ce qui convient, ce qui bloque et ce qu&apos;il reste à confirmer.
-              </p>
-              <Button asChild className="self-start">
-                <Link href="/profil/">
-                  Décrire mes besoins
-                  <ArrowRight aria-hidden="true" />
-                </Link>
-              </Button>
-            </section>
-          )}
-          <PlaceDetail place={place} hideUnknown={Boolean(profile)} />
+          <PlaceDetail
+            place={place}
+            hideUnknown={Boolean(profile)}
+            verdict={
+              profile ? (
+                <EvaluationSummary
+                  evaluation={evaluate(factsFromPlace(place), profile, { chambres: rooms })}
+                  profile={profile}
+                  placeName={place.nom}
+                  headingId="pour-votre-profil"
+                />
+              ) : (
+                <section aria-label="Mon profil" className="flex flex-col gap-2 rounded-2xl bg-butter-100 p-4">
+                  <p className="font-extrabold">Ce lieu vous convient-il, à vous ?</p>
+                  <p className="text-ink-700">
+                    Décrivez vos besoins pour voir ce qui convient, ce qui bloque et ce qu&apos;il reste à confirmer.
+                  </p>
+                  <Button asChild className="self-start">
+                    <Link href="/profil/">
+                      Décrire mes besoins
+                      <ArrowRight aria-hidden="true" />
+                    </Link>
+                  </Button>
+                </section>
+              )
+            }
+          />
           <PlaceCommunity place={place} />
           {!isGroup && <AddToTrip place={place} />}
         </>
