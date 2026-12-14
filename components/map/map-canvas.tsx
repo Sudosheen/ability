@@ -42,7 +42,7 @@ function webglAvailable(): boolean {
 }
 
 /**
- * Carte des lieux, partagée par la Recherche et la Carte : fond Ability,
+ * Carte des lieux de la page de recherche : fond Ability,
  * marqueurs regroupés, anneau sur les lieux mis en avant. Elle ne garde aucun
  * état métier : tout arrive par les props, tout ressort par les rappels.
  * Si le navigateur ne peut pas afficher la carte, `onUnavailable` est appelé :
