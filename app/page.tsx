@@ -83,7 +83,7 @@ export default function HomePage() {
                 l&apos;établissement.
               </p>
               <Button asChild className="self-start">
-                <Link href="/carte/">
+                <Link href="/recherche/?vue=carte">
                   <MapIcon aria-hidden="true" />
                   Explorer la carte
                 </Link>
@@ -179,7 +179,7 @@ export default function HomePage() {
               ))}
             </ul>
             <Link
-              href="/carte/"
+              href="/recherche/?vue=carte"
               className="inline-flex items-center gap-2 self-start font-bold underline underline-offset-4"
             >
               Voir ces lieux sur la carte

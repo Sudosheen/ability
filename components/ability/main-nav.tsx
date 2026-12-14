@@ -6,7 +6,6 @@ import { cn } from "cn";
 
 const LINKS = [
   { href: "/recherche/", label: "Rechercher" },
-  { href: "/carte/", label: "Carte" },
   { href: "/sejour/", label: "Mon séjour" },
   { href: "/communaute/", label: "Communauté" },
   { href: "/pro/", label: "Structures" },
