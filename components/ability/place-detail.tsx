@@ -113,7 +113,16 @@ function ContributeLinks({ place }: { place: Place }) {
  * `hideUnknown` masque le bloc générique des inconnues quand la page affiche
  * déjà les questions propres au profil.
  */
-export function PlaceDetail({ place, hideUnknown = false }: { place: Place; hideUnknown?: boolean }) {
+export function PlaceDetail({
+  place,
+  hideUnknown = false,
+  verdict,
+}: {
+  place: Place;
+  hideUnknown?: boolean;
+  /** Affiché juste sous le nom : la réponse propre au profil. */
+  verdict?: React.ReactNode;
+}) {
   const defs = applicable(place);
   const acces = place.criteres.acces_fauteuil;
   const known = defs.filter((d) => d.cle !== "acces_fauteuil" && place.criteres[d.cle]);
@@ -151,8 +160,10 @@ export function PlaceDetail({ place, hideUnknown = false }: { place: Place; hide
         </div>
       </header>
 
+      {verdict}
+
       {fictif && (
-        <p className="rounded-2xl bg-ink-900 p-3 text-sm text-white">
+        <p className="rounded-2xl border-2 border-dashed border-ink-400 bg-white p-3 text-sm text-ink-900">
           <strong>Lieu fictif.</strong> Il n&apos;existe pas : il montre à quoi ressemble une fiche vérifiée
           sur place, avec des mesures simulées.
         </p>
@@ -199,7 +210,7 @@ export function PlaceDetail({ place, hideUnknown = false }: { place: Place; hide
           </h3>
           {[...sections].map(([section, list]) => (
             <div key={section}>
-              <h4 className="text-sm font-bold tracking-wide text-ink-600 uppercase">
+              <h4 className="mt-2 border-b-[3px] border-sun-400 pb-1 text-lg font-extrabold text-ink-900">
                 {SECTION_LABELS[section]}
               </h4>
               <ul className="divide-y divide-ink-200">

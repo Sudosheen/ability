@@ -17,7 +17,7 @@ import { DayPlanner } from "./day-planner";
 import { RouteMap } from "./route-map";
 import { featureToStop, toCandidate, type Evaluated } from "./use-candidates";
 
-const input = "min-h-11 w-full rounded-full border border-input bg-white px-4 font-bold";
+const input = "min-h-11 w-full rounded-md border border-input bg-white px-4 font-bold";
 const labelText = "text-sm font-bold text-ink-600";
 
 /** Centre du séjour : l'hébergement s'il est choisi, sinon le centre de la commune. */
@@ -147,7 +147,7 @@ export function LodgingPicker({
                 <Button
                   type="button"
                   size="sm"
-                  variant={chosen ? "dark" : "default"}
+                  variant={chosen ? "selected" : "default"}
                   aria-pressed={chosen}
                   onClick={() => onChange({ ...trip, hebergement: chosen ? null : featureToStop(feature, "matin") })}
                 >

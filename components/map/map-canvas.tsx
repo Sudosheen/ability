@@ -234,7 +234,7 @@ export function MapCanvas({
               type="circle"
               filter={["has", "point_count"]}
               paint={{
-                "circle-color": "#ffcb3d",
+                "circle-color": "#f9b233",
                 "circle-stroke-color": INK,
                 "circle-stroke-width": 2,
                 "circle-radius": ["step", ["get", "point_count"], 16, 25, 20, 200, 25, 1000, 31],

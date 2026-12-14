@@ -88,7 +88,7 @@ export function DayPlanner({
                             aria-label={`Déplacer ${s.nom} vers un autre jour`}
                             value=""
                             onChange={(e) => onChange(moveStopToDay(trip, d, i, Number(e.target.value)))}
-                            className="min-h-11 cursor-pointer rounded-full border border-input bg-white px-3 text-sm font-bold"
+                            className="min-h-11 cursor-pointer rounded-md border border-input bg-white px-3 text-sm font-bold"
                           >
                             <option value="" disabled>
                               Changer de jour

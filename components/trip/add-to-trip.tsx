@@ -8,7 +8,7 @@ import { tripStore, useTrip } from "@/lib/storage";
 import { addStop, CRENEAU_LABELS, dayLabel, emptyTrip, type Creneau, type TripStop } from "@/lib/trip";
 import type { Place } from "@/lib/types";
 
-const select = "min-h-11 cursor-pointer rounded-full border border-input bg-white px-3 font-bold";
+const select = "min-h-11 cursor-pointer rounded-md border border-input bg-white px-3 font-bold";
 
 /** Ajoute un lieu au séjour en cours (particulier), ou le choisit comme hébergement. */
 export function AddToTrip({ place }: { place: Place }) {
@@ -36,7 +36,7 @@ export function AddToTrip({ place }: { place: Place }) {
       {isLodging ? (
         <Button
           type="button"
-          variant={chosen ? "dark" : "default"}
+          variant={chosen ? "selected" : "default"}
           className="self-start"
           aria-pressed={chosen}
           onClick={() => save({ ...withCommune, hebergement: { ...stop, creneau: "matin" } }, `${place.nom} est l'hébergement du séjour.`)}

@@ -131,7 +131,7 @@ export function NeedsWizard() {
             <Button
               key={id}
               type="button"
-              variant={profile.nom === PRESETS[id].nom ? "dark" : "outline"}
+              variant={profile.nom === PRESETS[id].nom ? "selected" : "outline"}
               aria-pressed={profile.nom === PRESETS[id].nom}
               onClick={() => setDraft(PRESETS[id])}
             >
@@ -168,7 +168,7 @@ export function NeedsWizard() {
             value={profile.largeurFauteuil}
             onChange={(e) => set("largeurFauteuil", Number(e.target.value))}
             aria-describedby="largeur-aide"
-            className="min-h-11 w-28 rounded-full border border-input bg-white px-4 text-lg font-bold"
+            className="min-h-11 w-28 rounded-md border border-input bg-white px-4 text-lg font-bold"
           />
           <span className="font-bold">cm</span>
         </div>

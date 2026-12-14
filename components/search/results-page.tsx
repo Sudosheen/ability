@@ -196,7 +196,7 @@ export function ResultsPage({ communes }: { communes: Commune[] }) {
               list="communes-recherche"
               placeholder="Sète, Montpellier, Agde…"
               autoComplete="off"
-              className="min-h-11 w-full rounded-full border border-input bg-white px-4 font-bold placeholder:font-normal placeholder:text-ink-600"
+              className="min-h-11 w-full rounded-md border border-input bg-white px-4 font-bold placeholder:font-normal placeholder:text-ink-600"
             />
             <datalist id="communes-recherche">
               {communes.map((c) => (
@@ -213,7 +213,7 @@ export function ResultsPage({ communes }: { communes: Commune[] }) {
                 if (zone) setZone({ ...zone, km });
                 setLimit(PAGE);
               }}
-              className="min-h-11 cursor-pointer rounded-full border border-input bg-white px-4 font-bold"
+              className="min-h-11 cursor-pointer rounded-md border border-input bg-white px-4 font-bold"
             >
               {[...new Set([...RAYONS, zone?.km ?? 10])].sort((a, b) => a - b).map((km) => (
                 <option key={km} value={km}>
@@ -279,7 +279,7 @@ export function ResultsPage({ communes }: { communes: Commune[] }) {
                   ? "Chargement des lieux…"
                   : `${formatNumber(results.length)} résultat${results.length > 1 ? "s" : ""}`}
             </p>
-            <div role="group" aria-label="Affichage des résultats" className="flex rounded-full border border-ink-400 bg-white p-1">
+            <div role="group" aria-label="Affichage des résultats" className="flex rounded-[calc(var(--radius)*0.8+0.25rem+1px)] border border-ink-400 bg-white p-1">
               {(["liste", "carte"] as const).map((v) => (
                 <button
                   key={v}
@@ -287,8 +287,8 @@ export function ResultsPage({ communes }: { communes: Commune[] }) {
                   aria-pressed={view === v}
                   onClick={() => setView(v)}
                   className={cn(
-                    "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 font-bold",
-                    view === v ? "bg-ink-900 text-white" : "text-ink-900 hover:bg-butter-100",
+                    "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md px-4 font-bold",
+                    view === v ? "bg-lagoon-100 text-lagoon-800 ring-2 ring-inset ring-lagoon-800" : "text-ink-900 hover:bg-butter-100",
                   )}
                 >
                   {v === "liste" ? <List aria-hidden="true" className="size-5" /> : <MapIcon aria-hidden="true" className="size-5" />}
