@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, FileText, MessagesSquare, RotateCcw, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Commune } from "@/lib/data";
-import { describeProfile } from "@/lib/profile";
+import { describeProfile, needsHoistOnSite } from "@/lib/profile";
 import { tripStore, useProfile, useTrip } from "@/lib/storage";
 import { emptyTrip, type Trip } from "@/lib/trip";
 import { BudgetSettingsForm, BudgetSummary, PAYMENT_TITLE } from "./budget-panel";
@@ -35,7 +35,7 @@ export function TripPlanner({ communes }: { communes: Commune[] }) {
   const trip = stored ?? emptyTrip();
   const save = (t: Trip) => tripStore.save(t);
   const { evaluated, error } = useEvaluatedPlaces(profile, { chambres: 1 }, trip.loisirs?.includes("sport"));
-  const levePersonne = profile?.transfert === "leve_personne" && profile.levePersonne === "sur_place";
+  const levePersonne = profile !== null && needsHoistOnSite(profile);
 
   if (!profile) {
     return (

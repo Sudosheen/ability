@@ -12,7 +12,7 @@ import { factsFromPlace } from "@/lib/facts";
 import { aggregateProfile, emptyGroup, roomsNeeded } from "@/lib/group";
 import { CATEGORY_SINGULAR } from "@/lib/labels";
 import { evaluate, summarize, type Evaluation } from "@/lib/matching";
-import { describeProfile } from "@/lib/profile";
+import { describeProfile, needsHoistOnSite } from "@/lib/profile";
 import { dayLegs, formatLeg } from "@/lib/routing";
 import { useGroup, useGroupTrip, useProfile, useTrip } from "@/lib/storage";
 import { CRENEAU_LABELS, dayLabel, type TripStop } from "@/lib/trip";
@@ -100,7 +100,7 @@ export function Dossier() {
 
   // Budget : mêmes réglages que dans le parcours (personnes du groupe, chambres, lève-personne à louer).
   const fixed = isGroup ? { voyageurs: g.residents.length, accompagnants: g.accompagnants } : undefined;
-  const levePersonne = profile.transfert === "leve_personne" && profile.levePersonne === "sur_place";
+  const levePersonne = needsHoistOnSite(profile);
 
   const attention = stops
     .map((s) => ({ s, e: evalOf(s) }))

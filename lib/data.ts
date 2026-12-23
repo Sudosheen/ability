@@ -52,13 +52,6 @@ export async function getPlace(id: string): Promise<Place | null> {
   return (await cached)[id] ?? null;
 }
 
-let communesCache: Promise<Commune[]> | null = null;
-
-export function getCommunes(): Promise<Commune[]> {
-  communesCache ??= getJson<Commune[]>("communes.json");
-  return communesCache;
-}
-
 const normalize = (s: string) =>
   s
     .normalize("NFD")

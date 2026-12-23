@@ -2,7 +2,7 @@
  * Groupe accompagné (structures médico-sociales) : des résidents désignés par
  * un code, jamais par leur nom, chacun avec ses besoins fonctionnels.
  */
-import { PRESETS, sanitizeProfile, type NeedsProfile } from "./profile.ts";
+import { PRESETS, sanitizeProfile, type NeedsProfile, needsHoistOnSite } from "./profile.ts";
 
 export type Resident = { code: string; profil: NeedsProfile };
 
@@ -43,7 +43,7 @@ export function aggregateProfile(group: Group): NeedsProfile {
       : any((p) => p.transfert === "aide")
         ? "aide"
         : "autonome",
-    levePersonne: any((p) => p.transfert === "leve_personne" && p.levePersonne === "sur_place") ? "sur_place" : "apporte",
+    levePersonne: any(needsHoistOnSite) ? "sur_place" : "apporte",
     douchePlainPied: any((p) => p.douchePlainPied),
     wcTransfert: any((p) => p.wcTransfert),
     stationnement: any((p) => p.stationnement),
