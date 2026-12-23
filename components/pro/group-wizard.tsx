@@ -11,7 +11,7 @@ import { LodgingPicker, ProgramEditor, TripSettings } from "@/components/trip/tr
 import { useEvaluatedPlaces } from "@/components/trip/use-candidates";
 import type { Commune } from "@/lib/data";
 import { aggregateProfile, emptyGroup, RESIDENTS_MAX, roomsNeeded, type Group } from "@/lib/group";
-import { describeProfile, LARGEUR_MAX, LARGEUR_MIN, PRESETS, type PresetId } from "@/lib/profile";
+import { describeProfile, LARGEUR_MAX, LARGEUR_MIN, needsHoistOnSite, PRESETS, type PresetId } from "@/lib/profile";
 import { groupStore, groupTripStore, useGroup, useGroupTrip } from "@/lib/storage";
 import { emptyTrip, type Trip } from "@/lib/trip";
 
@@ -47,7 +47,7 @@ function GroupStep({ group, onChange }: { group: Group; onChange: (g: Group) => 
         </label>
       </div>
 
-      <fieldset className="flex flex-col gap-3">
+      <fieldset className="flex min-w-0 flex-col gap-3">
         <legend className="mb-1 text-lg font-extrabold">Résidents en fauteuil</legend>
         <p className="text-sm text-ink-700">
           Un code par personne (jamais le nom), et ses besoins fonctionnels. Aucune donnée médicale.
@@ -137,7 +137,7 @@ export function GroupWizard({ communes }: { communes: Commune[] }) {
   const saveGroup = (g: Group) => groupStore.save(g);
   const saveTrip = (t: Trip) => groupTripStore.save(t);
   const fixed = { voyageurs: group.residents.length, accompagnants: group.accompagnants };
-  const levePersonne = profile.transfert === "leve_personne" && profile.levePersonne === "sur_place";
+  const levePersonne = needsHoistOnSite(profile);
 
   // À chaque changement d'écran, le focus va sur son titre (sauf au chargement).
   useEffect(() => {

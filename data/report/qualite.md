@@ -1,6 +1,6 @@
 # Rapport qualité des données Ability
 
-Généré le 2026-11-15 par `pnpm etl`. Territoire : Hérault (34).
+Généré le 2026-12-23 par `pnpm etl`. Territoire : Hérault (34).
 
 ## Sources
 
@@ -14,7 +14,7 @@ Les fiches écartées sont hors de l'Hérault, ou sont des objets OpenStreetMap 
 
 ## Lieux après fusion
 
-- **25070** lieux : 4030 pour préparer un séjour (hébergements, restauration, activités, plages, offices de tourisme), 12033 commerces, services et lieux de santé, 9007 équipements (toilettes, stationnement adapté).
+- **25068** lieux : 4028 pour préparer un séjour (hébergements, restauration, activités, plages, offices de tourisme), 12033 commerces, services et lieux de santé, 9007 équipements (toilettes, stationnement adapté).
 - 4 fiche(s) sans coordonnées, absentes de la carte.
 - 8 hébergements **fictifs** « vérifiés sur place » (`data/demo/lieux-fictifs.json`) sont comptés dans ces totaux. Leur nom porte la mention « lieu fictif ».
 
@@ -23,45 +23,45 @@ Les fiches écartées sont hors de l'Hérault, ou sont des objets OpenStreetMap 
 | stationnement | 8168 |
 | commerce | 5226 |
 | service | 4982 |
-| restauration | 1894 |
+| restauration | 1893 |
 | sante | 1523 |
 | hebergement | 1293 |
 | toilettes | 839 |
 | activite | 576 |
 | autre | 302 |
-| info | 144 |
+| info | 143 |
 | plage | 123 |
 
 | Sources réunies | Lieux |
 |---|---|
-| osm | 14088 |
-| acceslibre | 9952 |
+| osm | 14087 |
+| acceslibre | 9951 |
 | acceslibre + osm | 944 |
-| th | 41 |
+| th | 39 |
 | acceslibre + osm + th | 19 |
-| acceslibre + th | 10 |
+| acceslibre + th | 11 |
+| osm + th | 9 |
 | demo | 8 |
-| osm + th | 8 |
 
 ## Rapprochement
 
-- 1894 paires candidates (score d'au moins 0,5).
-- **993** fusions automatiques (score d'au moins 0.82), 7 forcée(s) par `overrides.json`.
-- **353** paires à vérifier à la main : `data/review/a_verifier.csv`.
+- 1895 paires candidates (score d'au moins 0,5).
+- **995** fusions automatiques (score d'au moins 0.82), 7 forcée(s) par `overrides.json`.
+- **351** paires à vérifier à la main : `data/review/a_verifier.csv`.
 - Contrôle : `data/review/echantillon_fusions.csv` contient 50 fusions automatiques à relire.
 
 | Source | Fiches | Rapprochées d'une autre source | Taux |
 |---|---|---|---|
-| acceslibre | 10925 | 973 | 8.9 % |
-| osm | 15059 | 971 | 6.4 % |
-| th | 78 | 37 | 47.4 % |
+| acceslibre | 10925 | 974 | 8.9 % |
+| osm | 15059 | 972 | 6.5 % |
+| th | 78 | 39 | 50 % |
 
 ## Accessibilité en fauteuil (hors équipements)
 
 | Statut | Lieux |
 |---|---|
-| oui | 11086 |
-| inconnu | 2632 |
+| oui | 11085 |
+| inconnu | 2631 |
 | non | 1690 |
 | partiel | 553 |
 | divergent | 102 |
@@ -76,7 +76,7 @@ Hébergements seuls :
 | partiel | 24 |
 | divergent | 2 |
 
-8346 lieux ont une information d'accès datée de plus de 24 mois (« à reconfirmer »).
+8572 lieux ont une information d'accès datée de plus de 24 mois (« à reconfirmer »).
 
 ## Divergences entre sources
 
@@ -107,7 +107,7 @@ Les critères à 0 % n'existent dans aucune source ouverte : ce sont ceux qu'Abi
 
 ## Poids des fichiers
 
-- `places.geojson` : 0.92 Mo
+- `places.geojson` : 0.93 Mo
 - `services.geojson` : 2.80 Mo
 - `equipements.geojson` : 2.05 Mo
 - 256 paquets de fiches détaillées

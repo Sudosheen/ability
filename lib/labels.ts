@@ -61,8 +61,6 @@ export const CATEGORY_ORDER: Category[] = [
   "autre",
 ];
 
-export const DEFAULT_CATEGORIES: Category[] = ["hebergement", "restauration", "activite", "plage", "info"];
-
 export type StatusMeta = {
   label: string;
   /** Formulation courte, pour les marqueurs et les listes denses. */
