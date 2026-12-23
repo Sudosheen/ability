@@ -1,6 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
 /* Thème clair uniquement pour la maquette : les variantes dark: ne s'appliquent jamais. */
 @custom-variant dark (&:is(.dark *));

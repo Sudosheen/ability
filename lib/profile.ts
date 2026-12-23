@@ -112,3 +112,8 @@ export function describeProfile(p: NeedsProfile): string {
   ];
   return parts.join(", ");
 }
+
+/** Vrai s'il faut trouver un lève-personne sur place (dans l'hébergement ou en location). */
+export function needsHoistOnSite(p: NeedsProfile): boolean {
+  return p.transfert === "leve_personne" && p.levePersonne === "sur_place";
+}

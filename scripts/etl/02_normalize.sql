@@ -375,7 +375,7 @@ SELECT
     ELSE 'activite'
   END AS categorie,
   t.activite,
-  regexp_extract(t.adresse, '^\s*(\d+)', 1) AS numero,
+  nullif(regexp_extract(t.adresse, '^\s*(\d+)', 1), '') AS numero,
   nullif(trim(regexp_replace(t.adresse, '^\s*\d+[ ,]*(bis|ter)?', '')), '') AS voie,
   nullif(trim(t.adresse), '') AS adresse,
   t.cp AS code_postal,

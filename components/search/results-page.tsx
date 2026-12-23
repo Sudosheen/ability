@@ -497,7 +497,7 @@ export function ResultsPage({ communes, categoryCounts }: { communes: Commune[];
                   Aucun résultat avec ces filtres. Élargissez le rayon ou cochez d&apos;autres types de lieux.
                 </p>
               )}
-              <ol className={cn("grid gap-3", !sideBySide && "sm:grid-cols-2 xl:grid-cols-3")}>
+              <ol className={cn("grid grid-cols-1 gap-3", !sideBySide && "sm:grid-cols-2 xl:grid-cols-3")}>
                 {shown.map((r) => (
                   <li key={r.feature.properties.id}>
                     <ResultItem

@@ -85,8 +85,6 @@ export const BLOCS: BlocDef[] = [
   },
 ];
 
-export const BLOC_BY_ID = Object.fromEntries(BLOCS.map((b) => [b.id, b])) as Record<BlocId, BlocDef>;
-
 /** Blocs qu'un voyageur peut confirmer pour une catégorie de lieu. */
 export function blocsFor(categorie: Category): BlocDef[] {
   return BLOCS.filter((b) => b.categories.includes(categorie));
